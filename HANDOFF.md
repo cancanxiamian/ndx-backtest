@@ -105,6 +105,8 @@ pip install yfinance pandas requests lxml
 
 10. 2026-11 做过一轮全面检查（本地模拟运行时 + 无界面浏览器，电脑和手机宽度）：修了手机宽度下恐慌页卡片溢出、柱状图年份标签被截断或重叠、横轴标签重叠；页面自带 `.mo [hidden]` 规则；卡片上的年份、年数改成从数据计算。
 
+11. 2026-12：新建云端环境 ndx-backtest，网络放行 cdn.cboe.com、cdn-api.cboe.com、fred.stlouisfed.org、query1/query2.finance.yahoo.com、fc.yahoo.com。恐慌页数据改为官方来源：VIX、VXN（2009-09 起）用 Cboe 官方文件，ETF 用 Yahoo 复权价（SOXX 现在含分红；SOXX 2026-11-05 做了 1 拆 3，Yahoo 已调整）。FRED 直连返回 HTTP/2 错误，没用上。之前 GitHub 副本和 Cboe 官方逐日核对：VIX 全部一致，VXN 只有 2010-04-27 不同（现按官方 17.81）。策略页和股票 PK 的数据（px.pkl）还停在 2026-10-23，可以用 dl.py 重新下载。
+
 ## 和用户沟通
 
 - 用户用中文交流。
