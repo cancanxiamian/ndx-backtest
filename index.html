@@ -1376,7 +1376,7 @@ dash.calc('s3_year_actions', {
         pr.forEach((s, k) => { const v = maps[k].get(i); if (v == null) return; const r = tip.append('div').attr('class', 'r'); r.append('i').style('background', priceColor(s.a)); r.append('span').text(s.n + '  ' + pct(v - 1)); });
         ['vix', 'vxn'].filter(k => st.show[k] && R[i][k] != null).forEach(k => { const r = tip.append('div').attr('class', 'r'); const p = R[i][PF(k)];
           r.append('i').style('background', isPanic(i, k) ? volPanic() : volNormal());
-          r.append('span').text(k.toUpperCase() + '  ' + R[i][k].toFixed(1) + (p != null ? '（' + WIN() + ' ' + Math.round(p) + ' 分位' + (isPanic(i, k) ? '，恐慌' : '') + '）' : '')); });
+          r.append('span').text(k.toUpperCase() + '  ' + R[i][k].toFixed(1) + (p != null ? '（' + WIN() + ' ' + (+p).toFixed(1).replace(/\.0$/, '') + ' 分位' + (isPanic(i, k) ? '，恐慌' : '') + '）' : '')); });
         tip.style('opacity', 1); tipAt(el, tip.node(), px, py);
       })
       .on('mouseleave', () => { tip.style('opacity', 0); guide.style('opacity', 0); })
@@ -1486,7 +1486,7 @@ dash.calc('s3_year_actions', {
       const td0 = add('', 'l'); const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !st.off.has(e.key); cb.setAttribute('aria-label', '计入第 ' + e.n + ' 次恐慌');
       cb.addEventListener('click', ev_ => ev_.stopPropagation()); cb.addEventListener('change', () => { cb.checked ? st.off.delete(e.key) : st.off.add(e.key); draw(); }); td0.appendChild(cb);
       add(String(e.n), 'l'); add(D[e.buy] + (e.cont ? '（起始前已开始）' : ''), 'l'); add(String(e.days.length));
-      const v = R[e.buy][st.src], p = R[e.buy][PF(st.src)]; add(v.toFixed(1) + '（' + Math.round(p) + '）'); add(e.peak.toFixed(1) + '（' + D[e.peakI].slice(5) + '）', 'join');
+      const v = R[e.buy][st.src], p = R[e.buy][PF(st.src)]; add(v.toFixed(1) + '（' + (+p).toFixed(1).replace(/\.0$/, '') + '）'); add(e.peak.toFixed(1) + '（' + D[e.peakI].slice(5) + '）', 'join');
       let lastSell = null;
       ASSETS.forEach(([a]) => { const r = evReturn(e, a, N); if (!r) { add('—'); return; } lastSell = Math.max(lastSell ?? 0, r.sell); add(pct(r.r) + (r.partial ? '（持有中）' : ''), r.partial ? 'part' : (r.r >= 0 ? 'up' : 'down')); });
       const sellI = Math.min(e.buy + N, R.length - 1); add(e.buy + N < R.length ? D[sellI] : '未满（' + D[R.length - 1] + '）', 'l join');
