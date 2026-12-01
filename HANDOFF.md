@@ -108,6 +108,8 @@ pip install yfinance pandas requests lxml
 
 11. 2026-12：新建云端环境 ndx-backtest，网络放行 cdn.cboe.com、cdn-api.cboe.com、fred.stlouisfed.org、query1/query2.finance.yahoo.com、fc.yahoo.com。恐慌页数据改为官方来源：VIX、VXN（2009-09 起）用 Cboe 官方文件，ETF 用 Yahoo 复权价（SOXX 现在含分红；SOXX 2026-11-05 做了 1 拆 3，Yahoo 已调整）。FRED 直连返回 HTTP/2 错误，没用上。之前 GitHub 副本和 Cboe 官方逐日核对：VIX 全部一致，VXN 只有 2010-04-27 不同（现按官方 17.81）。2026-12-01 用 `refresh_px.py` 从 Yahoo 重新下载了 px.pkl（到 2026-11-30），重跑后 2011–2025 年所有结果不变，只有 2026 年至今的数字更新。px.pkl 的价格不再有之前的绝对值缩放问题。WBD 2026 仍用 manual.json 里 2026-10-05 的旧价格。
 
+12. 2026-12：VIX/VXN 恐慌提醒。`monitor.py` 算最新值的 1 年、3 年分位；状态存在网页数据库 `monitor/state`，网页“当前状态”卡片读数据集 `live_status`。两个定时任务（交易日美东 10:47–15:47 每小时 intraday；19:43 close）运行它，状态变化时用 Gmail 发邮件给用户 Claude 账号绑定的 Gmail 和用户指定的 QQ 邮箱（地址写在定时任务里，不写进仓库）。网络环境已放开到所有网站（用户要求）。
+
 ## 和用户沟通
 
 - 用户用中文交流。
