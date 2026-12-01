@@ -422,15 +422,6 @@
       <p class="lede">“恐慌”的定义：当天的 VIX（或 VXN）比过去一段时间（1 年或 3 年，可以切换）里指定比例的交易日都高。连续出现、中间间隔不超过 21 个交易日（约一个月）的恐慌日算作同一次恐慌。在恐慌时买入，持有指定时间后卖出，看收益，并和“随便哪天买入、持有同样时间”比较。</p>
       <p class="take dash-skeleton" id="pn-take">—</p>
     </header>
-    <section class="card" id="pn-live">
-      <h2>当前状态</h2>
-      <p class="note" id="pn-live-note">—</p>
-      <div class="tablewrap" data-source="live_status">
-        <table id="pn-ltbl"><thead><tr>
-          <th class="l">指数</th><th>最新值</th><th class="l">时间</th><th>1 年分位</th><th>3 年分位</th><th>1 年 90 分位线</th><th>3 年 90 分位线</th><th class="l">状态</th>
-        </tr></thead><tbody></tbody></table>
-      </div>
-    </section>
     <section class="card" id="pn-controls">
       <div class="pn-grid">
         <div class="pn-f"><span>持有时间</span><input type="range" id="pn-hold" min="1" max="36" step="1" value="6" aria-label="持有时间（月）"><b class="val" id="pn-hold-v">—</b></div>
@@ -1534,26 +1525,8 @@ dash.calc('s3_year_actions', {
     document.getElementById('pn-none').addEventListener('click', () => { events(startIdx()).forEach(e => st.off.add(e.key)); draw(); });
   };
 
-  function drawLive() {
-    const l = dash.data('live_status'), tb = document.querySelector('#pn-ltbl tbody'), note = document.getElementById('pn-live-note');
-    if (l.status !== 'ok' || !Array.isArray(l.data) || !l.data.length) { if (l.status === 'error') note.textContent = '最新状态没有加载出来。'; return; }
-    tb.innerHTML = '';
-    l.data.forEach(r => {
-      const tr = document.createElement('tr');
-      const add = (t, c) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.appendChild(td); return td; };
-      add(r.name, 'l tk'); add(Number(r.value).toFixed(2)); add(r.at + '（' + r.kind + '）', 'l join');
-      add(String(r.p1)); add(String(r.p3)); add(Number(r.cut1).toFixed(2)); add(Number(r.cut3).toFixed(2));
-      const td = add('', 'l'); const s = document.createElement('span'); const p = r.panic === true || r.panic === 'true';
-      s.className = 'pill ' + (p ? 'lose' : ''); s.textContent = p ? '恐慌' : '正常'; td.appendChild(s);
-      tb.appendChild(tr);
-    });
-    note.textContent = '定时检查：交易日盘中每小时一次（只查 VIX，用 Yahoo 盘中价，约 15 分钟延迟），收盘后一次（VIX、VXN 都用 Cboe 官方收盘价）。'
-      + '1 年或 3 年任一口径达到 90 分位就算恐慌，刚进入和解除时会发邮件提醒。最近一次检查：' + l.data[0].checked + '。';
-  }
-
   window.moDrawPanic = () => {
     if (!built || document.getElementById('p-panic').hidden) return;
-    drawLive();
     const d = dash.data('panic_daily');
     if (d.status === 'error') { failLine(document.getElementById('pn-chart')); return; }
     if (d.status !== 'ok') return;
