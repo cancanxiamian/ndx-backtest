@@ -455,7 +455,7 @@
     </section>
     <section class="card" id="pn-chart-card">
       <h2>走势和恐慌区间</h2>
-      <p class="note">上图：从起始日算起的涨跌幅（对数刻度，翻一倍和再翻一倍的高度相同），鼠标停在图上可以看到每只的累计涨跌和当天涨跌；下图：VIX 和 VXN 的数值，进入恐慌时线条变红。浅红色竖条是按当前定义识别出的每一次恐慌；点击下面“每一次恐慌”表里的某一行，图上会用灰色阴影标出这一笔的持有期（买入日到卖出日），再点一次取消。</p>
+      <p class="note">上图：从起始日算起的涨跌幅（对数刻度，翻一倍和再翻一倍的高度相同），鼠标停在图上，每只后面的两个数依次是累计涨跌和当天涨跌；下图：VIX 和 VXN 的数值，进入恐慌时线条变红。浅红色竖条是按当前定义识别出的每一次恐慌；点击下面“每一次恐慌”表里的某一行，图上会用灰色阴影标出这一笔的持有期（买入日到卖出日），再点一次取消。</p>
       <div class="legend" id="pn-lg"></div>
       <div class="pk-row" style="gap:8px;min-height:28px"><span class="note">电脑上：在图上滚动鼠标滚轮放大、缩小，按住拖动或用触控板左右滑动来平移，双击还原。</span>
         <span class="note" id="pn-zoom-range"></span>
@@ -1376,7 +1376,7 @@ dash.calc('s3_year_actions', {
         pr.forEach((s, k) => { const v = maps[k].get(i); if (v == null) return; const r = tip.append('div').attr('class', 'r'); r.append('i').style('background', priceColor(s.a)); r.append('span').text(s.n + '  ' + pct(v - 1));
           // 当天涨跌：和前一个有收盘价的交易日比
           let j = i - 1; while (j >= 0 && R[j][s.a] == null) j--;
-          if (j >= 0 && R[i][s.a] != null) { const dc = R[i][s.a] / R[j][s.a] - 1; r.append('span').attr('class', dc >= 0 ? 'up' : 'down').text('当天 ' + pct(dc, 2)); } });
+          if (j >= 0 && R[i][s.a] != null) { const dc = R[i][s.a] / R[j][s.a] - 1; r.append('span').attr('class', dc >= 0 ? 'up' : 'down').style('margin-left', '6px').text(pct(dc, 2)); } });
         ['vix', 'vxn'].filter(k => st.show[k] && R[i][k] != null).forEach(k => { const r = tip.append('div').attr('class', 'r'); const p = R[i][PF(k)];
           r.append('i').style('background', isPanic(i, k) ? volPanic() : volNormal());
           r.append('span').text(k.toUpperCase() + '  ' + R[i][k].toFixed(1) + (p != null ? '（' + WIN() + ' ' + (+p).toFixed(1).replace(/\.0$/, '') + ' 分位' + (isPanic(i, k) ? '，恐慌' : '') + '）' : '')); });
